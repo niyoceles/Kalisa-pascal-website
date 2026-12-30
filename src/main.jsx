@@ -181,7 +181,7 @@ function Booking({ pickup, setPickup, trip, setTrip, url, setUrl }) {
                 name="destination"
                 type="text"
                 pattern=".*\S.*"
-                placeholder="e.g. Musanze"
+                placeholder="e.g. Rubavu/ Gisenyi"
                 required
                 maxLength="180"
                 autoComplete="off"
