@@ -267,7 +267,7 @@ function Hero() {
       <div
         className="hero-image"
         role="img"
-        aria-label="Illustrative scenic road through Rwanda's green hills"
+        aria-label="Illustration of Pascal’s black minivan on a road through Rwanda's green hills"
       ></div>
       <div className="hero-shade"></div>
       <div className="container hero-inner">

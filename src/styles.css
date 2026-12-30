@@ -241,7 +241,7 @@ h3 {
   inset: 0;
   background-image: url("/assets/rwanda-road.jpg");
   background-size: cover;
-  background-position: 65% 52%;
+  background-position: 78% 52%;
   opacity: 0.96;
 }
 .hero-shade {
@@ -954,7 +954,7 @@ select {
     padding: 66px 0 109px;
   }
   .hero-image {
-    background-position: 64% center;
+    background-position: 84% center;
   }
   .hero-shade {
     background:
