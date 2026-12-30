@@ -57,7 +57,7 @@ function Header() {
               <strong>
                 KALISA<span className="brand-light"> Pascal</span>
               </strong>
-              <small>YOUR DRIVER</small>
+              <small>YOUR DRIVER IN RWANDA</small>
             </span>
           </a>
           <nav aria-label="Main navigation" className="navigation">
@@ -583,7 +583,7 @@ function Footer() {
             </span>
             <span>
               <strong>KALISA Pascal</strong>
-              <small>YOUR DRIVER</small>
+              <small>YOUR DRIVER IN RWANDA</small>
             </span>
           </a>
           <p>
