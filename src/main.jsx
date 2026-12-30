@@ -2,8 +2,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 const phone = import.meta.env.VITE_PHONE;
-const displayPhone =
-  "+" + phone.replace(/(\d+)(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4");
+const altPhone = import.meta.env.VITE_ALT_PHONE;
+const email = import.meta.env.VITE_EMAIL;
+const formatPhone = (number) =>
+  "+" + number.replace(/(\d+)(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4");
 const instagram = import.meta.env.VITE_INSTAGRAM;
 const instagramUrl = "https://www.instagram.com/" + instagram + "/";
 const whatsapp = "https://wa.me/" + phone;
@@ -403,7 +405,9 @@ function About() {
             height="1678"
             loading="lazy"
           />
-          <figcaption>My seven-seater has room for six passengers and me.</figcaption>
+          <figcaption>
+            My seven-seater has room for six passengers and me.
+          </figcaption>
         </figure>
         <div className="about-copy">
           <p className="overline">MEET YOUR DRIVER</p>
@@ -511,15 +515,30 @@ function Contact() {
           </a>
         </div>
         <div className="contact-list">
-          <a className="contact-item" href={"tel:+" + phone}>
-            <span className="contact-symbol" aria-hidden="true">
-              ☎
-            </span>
-            <span>
-              <small>CALL PASCAL</small>
-              <strong>{displayPhone}</strong>
-            </span>
-          </a>
+          {[phone, altPhone].filter(Boolean).map((number) => (
+            <a key={number} className="contact-item" href={"tel:+" + number}>
+              <span className="contact-symbol" aria-hidden="true">
+                ☎
+              </span>
+              <span>
+                <small>
+                  {number === phone ? "CALL PASCAL" : "ALTERNATE PHONE"}
+                </small>
+                <strong>{formatPhone(number)}</strong>
+              </span>
+            </a>
+          ))}
+          {email && (
+            <a className="contact-item" href={"mailto:" + email}>
+              <span className="contact-symbol" aria-hidden="true">
+                ✉
+              </span>
+              <span>
+                <small>EMAIL</small>
+                <strong>{email}</strong>
+              </span>
+            </a>
+          )}
           <a
             className="contact-item"
             href={whatsapp}
@@ -531,7 +550,7 @@ function Contact() {
             </span>
             <span>
               <small>WHATSAPP</small>
-              <strong>{displayPhone}</strong>
+              <strong>{formatPhone(phone)}</strong>
             </span>
           </a>
           <a

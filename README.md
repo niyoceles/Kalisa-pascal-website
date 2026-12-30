@@ -84,7 +84,7 @@ cp -n .env.example .env.local
 nano .env.local
 ```
 
-Set `VITE_PHONE` to the WhatsApp number with country code, digits only. Set `VITE_INSTAGRAM` to the username without the @ sign. In nano, press `Ctrl+O`, Enter, then `Ctrl+X`. Restart Vite after editing these values.
+Set `VITE_PHONE` to the WhatsApp number with country code, digits only. Set `VITE_INSTAGRAM` to the username without the @ sign. Optionally set `VITE_ALT_PHONE` to a second call-only number in the same format and `VITE_EMAIL` to a public business email. In nano, press `Ctrl+O`, Enter, then `Ctrl+X`. Restart Vite after editing these values.
 
 ### 3. Sign in and select the existing project
 
