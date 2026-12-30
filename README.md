@@ -1,38 +1,119 @@
 # KALISA Pascal — Private Driver Rwanda
 
-React 19 and Vite power this single-page site. The form opens a prefilled WhatsApp request. Customers send it themselves and Pascal confirms the ride. The site has no booking database or server.
+[Live website](https://kalisa-pascal.web.app/)
 
-## Local development
+React and Vite build a static site for Firebase Hosting. The booking form opens a WhatsApp draft. Customers send it themselves and Pascal confirms the ride. The website has no booking database.
 
-Use Node.js 20.19+ or 22.12+ and npm.
+## Deploy an update from this workspace
+
+Run commands in the project root, where `package.json` lives. If you just cloned the repository, complete the one-time setup below first.
+
+### 1. Review your changes and check the destination
+
+Save your edits in the editor, then run the following commands.
 
 ```sh
-npm ci
-cp .env.example .env.local
-# Fill in both public contact fields before starting Vite.
-npm run dev
+git status --short
+git diff
+firebase target
 ```
 
-Edit components and booking logic in `src/main.jsx`, styles in `src/styles.css` and metadata in `index.html`. The road image in `public/assets` is illustrative.
+Under Hosting, check for `website (kalisa-pascal)`. If it is missing or different, follow step 4 of the one-time setup before deploying. Firebase builds the files on disk, including uncommitted edits. Pushing to GitHub does not deploy the site.
 
-Run `npm run build` followed by `npm run preview` to check the production site.
+### 2. Test the production build locally
 
-## Firebase Hosting
-
-Select your own project locally with the Firebase CLI. Verify the Spark plan in the Firebase console before publishing. Use standard Hosting. Install the Firebase CLI with `npm install -g firebase-tools` if needed.
+If dependencies changed, run `npm ci` first.
 
 ```sh
-firebase login
-firebase use --add
-# Choose the project and enter default as the alias.
-firebase target:apply hosting website YOUR_SITE_ID
+npm run build
+npm run preview
+```
+
+Open the local URL printed by Vite. Check your update, mobile navigation and booking form. Verify the WhatsApp draft without sending it. Press `Ctrl+C` to stop the preview.
+
+### 3. Publish to Firebase Hosting
+
+```sh
 npm run deploy
 ```
 
-The Hosting predeploy hook builds the site into `dist`. Only Hosting is deployed.
+This runs `firebase deploy --only hosting`. The predeploy hook in `firebase.json` automatically rebuilds `dist/`. Only the mapped Hosting site is updated. Wait for `Deploy complete!` and check the printed URL.
+
+### 4. Verify the live release
+
+```sh
+curl -fsSL https://kalisa-pascal.web.app/ -o - | cmp - dist/index.html && echo "Live HTML matches the build"
+```
+
+Open [the live site](https://kalisa-pascal.web.app/) in a private window and confirm the updated content. If the HTML differs, confirm the target and retry after a short wait.
+
+### 5. Save source changes to GitHub
+
+Skip this step if you only changed local settings. Stage only intended files. This example assumes you edited the booking form.
+
+```sh
+git config user.email
+git add src/main.jsx
+git diff --cached
+git commit -m "Update booking form"
+git push origin main
+```
+
+Check that the email is your GitHub no-reply address before committing. If the work is already committed, run only `git push origin main`.
+
+## One-time setup on a new computer
+
+### 1. Get the source and dependencies
+
+Install Git, Node.js 22.12+ with npm, and the Firebase CLI. Skip cloning if you already have the project open.
+
+```sh
+git clone https://github.com/niyoceles/Kalisa-pascal-website.git
+cd Kalisa-pascal-website
+node --version
+npm --version
+npm ci
+npm install -g firebase-tools
+firebase --version
+```
+
+### 2. Configure the public contact details
+
+```sh
+cp -n .env.example .env.local
+nano .env.local
+```
+
+Set `VITE_PHONE` to the WhatsApp number with country code, digits only. Set `VITE_INSTAGRAM` to the username without the @ sign. In nano, press `Ctrl+O`, Enter, then `Ctrl+X`. Restart Vite after editing these values.
+
+### 3. Sign in and select the existing project
+
+```sh
+firebase login
+firebase projects:list
+firebase use --add
+```
+
+Sign in with an account that can deploy to **Kalisa-Pascal**. Choose that existing project and enter `default` as the alias. Use standard Firebase Hosting on Spark. The repository already includes `firebase.json`, so skip Firebase initialization.
+
+### 4. Map the website target
+
+```sh
+firebase hosting:sites:list
+firebase target:apply hosting website kalisa-pascal
+firebase target
+git check-ignore .env.local .firebaserc
+```
+
+Confirm that the site list includes `kalisa-pascal.web.app` before applying the mapping. The target must show only `kalisa-pascal` under `website`. Both local files should appear in the ignore check. Return to the deployment steps above.
+
+## Editing and troubleshooting
+
+- Run `npm run dev` for live editing. Components and booking logic live in `src/main.jsx`, styles in `src/styles.css`, metadata in `index.html` and images in `public/assets/`. The road image is illustrative.
+- For an expired login or HTTP 401, run `firebase login --reauth`, complete browser sign-in and retry.
+- For missing contact values, check both fields in `.env.local` and rebuild.
+- To undo a bad release, open Firebase Console, choose the project and the `kalisa-pascal` Hosting site, then roll back to the last working release in its release history. Correct the source before deploying again.
 
 ## Privacy
 
-Keep .env.local and .firebaserc on your machine. Vite embeds VITE_ values in the public website. Only use contact details intended for visitors. Never put credentials or private keys in client code, public files, or VITE_ variables.
-
-Use your GitHub no-reply email for commits and review staged files before pushing.
+Keep `.env.local` and `.firebaserc` local. Never commit credentials, private keys or logs. Vite embeds public contact values in the deployed website. Never store secrets in `VITE_` variables, client code or `public/`.
