@@ -109,7 +109,7 @@ Confirm that the site list includes `kalisa-pascal.web.app` before applying the 
 
 ## Editing and troubleshooting
 
-- Run `npm run dev` for live editing. Components and booking logic live in `src/main.jsx`, styles in `src/styles.css`, metadata in `index.html` and images in `public/assets/`. The road image is illustrative.
+- Run `npm run dev` for live editing. Components and booking logic live in `src/App.jsx`, styles in `src/styles.css`, metadata in `index.html` and images in `public/assets/`. The road image is illustrative.
 - For an expired login or HTTP 401, run `firebase login --reauth`, complete browser sign-in and retry.
 - For missing contact values, check both fields in `.env.local` and rebuild.
 - To undo a bad release, open Firebase Console, choose the project and the `kalisa-pascal` Hosting site, then roll back to the last working release in its release history. Correct the source before deploying again.
@@ -117,3 +117,5 @@ Confirm that the site list includes `kalisa-pascal.web.app` before applying the 
 ## Privacy
 
 Keep `.env.local` and `.firebaserc` local. Never commit credentials, private keys or logs. Vite embeds public contact values in the deployed website. Never store secrets in `VITE_` variables, client code or `public/`.
+
+The production build pre-renders the homepage before React takes over in the browser. If the public domain changes, update the URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml` together.
