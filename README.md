@@ -25,6 +25,7 @@ Select your own project locally with the Firebase CLI. Verify the Spark plan in 
 firebase login
 firebase use --add
 # Choose the project and enter default as the alias.
+firebase target:apply hosting website YOUR_SITE_ID
 npm run deploy
 ```
 
