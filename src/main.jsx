@@ -154,7 +154,7 @@ function Booking({ pickup, setPickup, trip, setTrip, url, setUrl }) {
             </p>
           </div>
           <div className="booking-note">
-            <span className="simple-dot"></span> Direct booking with Pascal
+            <span className="simple-dot"></span> 7 seats · Up to 6 passengers
           </div>
         </div>
         <form id="booking-form" onSubmit={submit} onChange={() => setUrl("")}>
@@ -208,7 +208,8 @@ function Booking({ pickup, setPickup, trip, setTrip, url, setUrl }) {
                 <option>2 passengers</option>
                 <option>3 passengers</option>
                 <option>4 passengers</option>
-                <option>5+ passengers</option>
+                <option>5 passengers</option>
+                <option>6 passengers</option>
               </select>
             </label>
             <label htmlFor="trip">
@@ -394,20 +395,16 @@ function About() {
   return (
     <section className="about-section" id="about">
       <div className="container about-grid">
-        <div className="about-visual">
-          <span className="about-monogram" aria-hidden="true">
-            KP
-          </span>
-          <div className="about-visual-copy">
-            <p>YOUR PRIVATE DRIVER</p>
-            <strong>
-              KALISA
-              <br />
-              Pascal
-            </strong>
-            <span>Based in Kigali · Serving Rwanda</span>
-          </div>
-        </div>
+        <figure className="vehicle">
+          <img
+            src="/assets/pascal-car.png"
+            alt="Pascal’s black seven-seat minivan parked under a covered entrance"
+            width="1268"
+            height="1678"
+            loading="lazy"
+          />
+          <figcaption>My seven-seater has room for six passengers and me.</figcaption>
+        </figure>
         <div className="about-copy">
           <p className="overline">MEET YOUR DRIVER</p>
           <h2>
