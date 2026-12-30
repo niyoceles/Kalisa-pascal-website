@@ -488,6 +488,7 @@ function Steps() {
   );
 }
 function Contact() {
+  const subject = encodeURIComponent("Ride enquiry in Rwanda");
   return (
     <section
       className="contact-section"
@@ -529,15 +530,28 @@ function Contact() {
             </a>
           ))}
           {email && (
-            <a className="contact-item" href={"mailto:" + email}>
-              <span className="contact-symbol" aria-hidden="true">
-                ✉
-              </span>
-              <span>
-                <small>EMAIL</small>
-                <strong>{email}</strong>
-              </span>
-            </a>
+            <div className="email-contact">
+              <a
+                className="contact-item"
+                href={`mailto:${email}?subject=${subject}`}
+              >
+                <span className="contact-symbol" aria-hidden="true">
+                  ✉
+                </span>
+                <span>
+                  <small>EMAIL PASCAL</small>
+                  <strong>{email}</strong>
+                </span>
+              </a>
+              <a
+                className="gmail-link"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Gmail ↗
+              </a>
+            </div>
           )}
           <a
             className="contact-item"
