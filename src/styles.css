@@ -534,22 +534,22 @@ select {
   margin-bottom: 21px;
   font-size: 1.65rem;
 }
-.city-icon {
-  gap: 3px;
-  align-items: end;
-  padding-bottom: 13px;
+.taxi-service {
+  background: var(--forest);
+  border-color: var(--forest);
 }
-.city-icon span {
-  height: 16px;
-  width: 7px;
-  border: 2px solid #2e6c49;
-  border-radius: 1px;
+.taxi-service h3 {
+  color: white;
 }
-.city-icon span:nth-child(2) {
-  height: 24px;
+.taxi-service p {
+  color: #e1eee5;
 }
-.city-icon span:nth-child(3) {
-  height: 12px;
+.taxi-service a {
+  color: var(--gold);
+}
+.taxi-service .service-symbol {
+  background: var(--gold);
+  color: var(--forest);
 }
 .plane-icon {
   font-size: 29px;

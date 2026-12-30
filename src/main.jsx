@@ -323,27 +323,35 @@ function Services({ chooseService }) {
       <div className="section-heading">
         <div>
           <p className="overline">MY SERVICES</p>
-          <h2 id="services-heading">A ride for every occasion.</h2>
+          <h2 id="services-heading">Taxi rides in Kigali and beyond.</h2>
         </div>
         <p>
-          From a quick journey around Kigali to a day exploring Rwanda, arrange
-          the right ride for your plans.
+          Tell me where to pick you up and where you’re going. I’ll confirm the
+          fare and pickup time with you on WhatsApp.
         </p>
       </div>
       <div className="service-grid">
-        <article className="service-card">
-          <div className="service-symbol city-icon" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
+        <article className="service-card taxi-service">
+          <div className="service-symbol" aria-hidden="true">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            >
+              <path d="M12 9V5h8v4M5 16l3-7h16l3 7M5 16h22l2 3v6H3v-6zM6 25v2h3v-2m14 0v2h3v-2M7 20h3m12 0h3" />
+            </svg>
           </div>
-          <h3>City rides</h3>
+          <h3>Taxi service</h3>
           <p>
-            Get around Kigali for work, appointments, shopping and everyday
-            trips.
+            Book a taxi for work, shopping or appointments anywhere in Kigali.
           </p>
           <a href="#book" onClick={() => chooseService("One way")}>
-            Book a city ride
+            Book a taxi
           </a>
         </article>
         <article className="service-card">
